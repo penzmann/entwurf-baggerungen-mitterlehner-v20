@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt &amp; Anfrage – Baggerungen Mitterlehner</title>
+  <meta name="description" content="Stell deine Anfrage für Baggerungen, Erdarbeiten und Maschinenleistungen. Ich melde mich persönlich bei dir.">
+  <meta property="og:title" content="Kontakt – Baggerungen Mitterlehner">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+</head>
+<body>
+  <canvas id="bgParticles" class="bg-particles"></canvas>
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo" aria-label="Startseite">
+        <img src="assets/icons/logo.svg" alt="Baggerungen Mitterlehner" class="header__logo-img">
+      </a>
+      <nav class="header__nav" role="navigation" aria-label="Hauptnavigation">
+        <a href="index.html">Start</a>
+        <a href="ueber-uns.html">Über mich</a>
+        <a href="leistungen.html">Leistungen</a>
+        <a href="maschinenpark.html">Maschinenpark</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="kontakt.html" class="active">Kontakt</a>
+      </nav>
+      <a href="kontakt.html" class="btn btn--primary header__cta">Anfrage stellen</a>
+      <button class="header__burger" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Anfrage stellen</h1>
+      <p>Schreib mir einfach. Ich beiße nicht – versprochen.</p>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--2 fade-in" style="gap: var(--space-xl); align-items: start;">
+
+        <!-- FORMULAR -->
+        <div>
+          <h2 style="font-size: 1.4rem; margin-bottom: var(--space-sm);">Projektanfrage</h2>
+          <p style="margin-bottom: var(--space-lg); color: var(--color-text-muted);">
+            Füll das Formular aus, dann melde ich mich bald bei dir. Pflichtfelder sind mit <span style="color: var(--color-accent);">*</span> gekennzeichnet.
+          </p>
+
+          <!-- Status-Nachrichten (via URL-Parameter befüllt) -->
+          <div id="form-success" class="form-message form-message--success">
+            Danke! Deine Anfrage ist bei mir angekommen. Ich melde mich bald.
+          </div>
+          <div id="form-error" class="form-message form-message--error">
+            Oops! Es gab ein Problem beim Senden. Versuch's nochmal oder ruf mich an.
+          </div>
+
+          <!-- 
+            HINWEIS: Dieses Formular benötigt für den CSRF-Token eine PHP-Session.
+            Für den produktiven Einsatz muss kontakt.html in kontakt.php umbenannt werden
+            oder der CSRF-Token per JavaScript/Ajax generiert werden.
+            Alternative: CSRF-Zeile im PHP-Handler entfernen (dann ohne CSRF-Schutz).
+          -->
+          <form id="contactForm" action="assets/php/send.php" method="POST" novalidate>
+
+            <!-- Honeypot: verstecktes Feld gegen Bots -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website (nicht ausfüllen)</label>
+              <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- CSRF Token – Muss per PHP generiert werden, siehe Anleitung -->
+            <input type="hidden" name="csrf_token" value="">
+
+            <div class="form-group">
+              <label for="field-name">Name <span class="required">*</span></label>
+              <input type="text" id="field-name" name="name" class="form-input" required placeholder="Dein Name" autocomplete="name">
+              <div id="error-name" class="form-error">Bitte gib deinen Namen ein (mind. 2 Zeichen).</div>
+            </div>
+
+            <div class="grid grid--2" style="gap: var(--space-md);">
+              <div class="form-group">
+                <label for="field-phone">Telefonnummer <span class="required">*</span></label>
+                <input type="tel" id="field-phone" name="telefon" class="form-input" required placeholder="z. B. 0664 1234567" autocomplete="tel">
+                <div id="error-phone" class="form-error">Gib eine gültige Telefonnummer ein.</div>
+              </div>
+              <div class="form-group">
+                <label for="field-email">E-Mail <span class="required">*</span></label>
+                <input type="email" id="field-email" name="email" class="form-input" required placeholder="deine@email.at" autocomplete="email">
+                <div id="error-email" class="form-error">Gib eine gültige E-Mail-Adresse ein.</div>
+              </div>
+            </div>
+
+            <div class="grid grid--2" style="gap: var(--space-md);">
+              <div class="form-group">
+                <label for="field-location">Ort des Projekts <span class="required">*</span></label>
+                <input type="text" id="field-location" name="ort" class="form-input" required placeholder="z. B. 3314 Strengberg">
+                <div id="error-location" class="form-error">Gib den Projektort ein.</div>
+              </div>
+              <div class="form-group">
+                <label for="field-service">Gewünschte Leistung <span class="required">*</span></label>
+                <select id="field-service" name="leistung" class="form-input form-select" required>
+                  <option value="">Wählen…</option>
+                  <option value="erdarbeiten">Erdarbeiten &amp; Aushub</option>
+                  <option value="grabungen">Grabungsarbeiten</option>
+                  <option value="abbruch">Abbruch &amp; Rückbau</option>
+                  <option value="rodung">Rodung &amp; Forstarbeiten</option>
+                  <option value="gelaende">Geländevorbereitung</option>
+                  <option value="transport">Transport &amp; Verladung</option>
+                  <option value="maschinenleistung">Maschinenleistungen allgemein</option>
+                  <option value="sonstiges">Sonstiges</option>
+                </select>
+                <div id="error-service" class="form-error">Wähle eine Leistung aus.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="field-timeframe">Gewünschter Zeitraum</label>
+              <input type="text" id="field-timeframe" name="zeitraum" class="form-input" placeholder="z. B. Frühjahr 2026, flexibel, so bald wie möglich">
+            </div>
+
+            <div class="form-group">
+              <label for="field-message">Deine Nachricht <span class="required">*</span></label>
+              <textarea id="field-message" name="nachricht" class="form-textarea" required placeholder="Erzähl mir von deinem Projekt – Umfang, Wünsche, Besonderheiten…" rows="5"></textarea>
+              <div id="error-message" class="form-error">Beschreib dein Projekt (mind. 10 Zeichen).</div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-checkbox">
+                <input type="checkbox" id="field-privacy" name="datenschutz" required>
+                <label for="field-privacy">
+                  Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu. <span class="required">*</span>
+                </label>
+              </div>
+              <div id="error-privacy" class="form-error">Stimm der Datenschutzerklärung zu.</div>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: var(--space-sm);">
+              Anfrage absenden
+            </button>
+
+            <p style="font-size: 0.8rem; color: var(--color-text-light); margin-top: var(--space-sm); text-align: center;">
+              Deine Daten werden nur für deine Anfrage verwendet.
+            </p>
+          </form>
+        </div>
+
+        <!-- KONTAKTINFO -->
+        <div>
+          <h2 style="font-size: 1.4rem; margin-bottom: var(--space-sm);">Direkt erreichen</h2>
+          <p style="margin-bottom: var(--space-lg); color: var(--color-text-muted);">
+            Lieber persönlich sprechen? Ruf einfach an.
+          </p>
+
+          <div class="contact-info">
+            <div class="contact-info__item">
+              <div class="contact-info__icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-info__text">
+                <h4>Telefon</h4>
+                <!-- Telefonnummer hier anpassen -->
+                <a href="tel:+436643803999">+43 (0) 664 38 03 999</a>
+              </div>
+            </div>
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="contact-info__text">
+                <h4>E-Mail</h4>
+                <a href="mailto:office@baggerungen-mitterlehner.at">office@baggerungen-mitterlehner.at</a>
+              </div>
+            </div>
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-info__text">
+                <h4>Adresse</h4>
+                <p>Franz Mitterlehner<br>Mayrhofen 22<br>3314 Strengberg<br>Österreich</p>
+              </div>
+            </div>
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </div>
+              <div class="contact-info__text">
+                <h4>Instagram</h4>
+                <a href="https://instagram.com/baggerungen_mitterlehner" target="_blank" rel="noopener noreferrer">@baggerungen-mitterlehner.at</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- GOOGLE MAPS VORSCHAUKARTE -->
+          <a href="https://www.google.com/maps/search/?api=1&query=48.17163818418177,14.610018020431342" target="_blank" rel="noopener noreferrer" class="map-card" style="margin-top: var(--space-lg); text-decoration: none;">
+            <iframe
+              class="map-card__embed"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d2650!2d14.610018020431342!3d48.17163818418177!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sde!2sat"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Standort Baggerungen Mitterlehner – Mayrhofen 22, 3314 Strengberg"
+              allowfullscreen></iframe>
+            <div class="map-card__info">
+              <div class="map-card__pin">📍</div>
+              <div class="map-card__details">
+                <strong>Mayrhofen 22, 3314 Strengberg</strong>
+                <span>Auf Google Maps öffnen ↗</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div><div class="footer__logo"><img src="assets/icons/logo.svg" alt="Baggerungen Mitterlehner" class="footer__logo-img"></div><p class="footer__desc">Baggerungen und Erdarbeiten aus Strengberg – persönlich, verlässlich und mit modernem Maschinenpark.</p></div>
+        <div><h4 class="footer__heading">Seiten</h4><div class="footer__links"><a href="index.html">Startseite</a><a href="ueber-uns.html">Über mich</a><a href="leistungen.html">Leistungen</a><a href="maschinenpark.html">Maschinenpark</a><a href="galerie.html">Galerie</a><a href="kontakt.html">Kontakt</a></div></div>
+        <div><h4 class="footer__heading">Rechtliches</h4><div class="footer__links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div></div>
+        <div><h4 class="footer__heading">Kontakt</h4>
+          <div class="footer__contact-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Mayrhofen 22, 3314 Strengberg</span></div>
+          <div class="footer__contact-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+436643803999">+43 (0) 664 38 03 999</a></div>
+          <div class="footer__contact-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:office@baggerungen-mitterlehner.at">office@baggerungen-mitterlehner.at</a></div>
+          <div class="footer__social"><a href="https://instagram.com/baggerungen_mitterlehner" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+            <a href="https://instagram.com/baggerungen_mitterlehner" target="_blank" rel="noopener noreferrer" class="footer__social-handle">@baggerungen-mitterlehner.at</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 Franz Mitterlehner – Baggerungen</p>
+        <p class="footer__made-in">Made with <span class="footer__heart" aria-hidden="true">&#10084;</span> in Austria</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/436643803999?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20deine%20Baggerungen%20und%20h%C3%A4tte%20gerne%20n%C3%A4here%20Informationen." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Nachricht senden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+  <a href="#" class="back-to-top" aria-label="Nach oben scrollen"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></a>
+
+  <script src="assets/js/script.js"></script>
+  <script>
+    // Status-Nachrichten aus URL-Parametern auswerten
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var status = params.get('status');
+      if (status === 'success') {
+        document.getElementById('form-success').classList.add('visible');
+        document.getElementById('contactForm').style.display = 'none';
+      } else if (status === 'error') {
+        document.getElementById('form-error').classList.add('visible');
+      }
+    })();
+  </script>
+</body>
+</html>
